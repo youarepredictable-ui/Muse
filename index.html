@@ -7,11 +7,11 @@
 <div style="text-align:center;margin:18px"><button class="main" onclick="grade()">پایان آزمون و تصحیح</button></div>
 <div id="result"></div>
 <script>
-const KEY=[false, false, true, true, true, false, true, true, true, true, false, false, true, true, false, true, true, true, true, false, true, true, false, false, true, false, false, false, true, true, true, false, false, false, true, true, false, false, false, true, false, true, false, false, true, true, false, true, true, false, true, true, true, true, false, false, false, true, false, true, false, true, false, false, true, true, true, true, false, true, true, true, true, false, true, false, false, true, true, true, false, true, false, true, true, false, true, true, false, false, true, false, false, false, true, true, true, true, false, true, true, false, true, false, false, false, true, true, false, false, true, false, true, false, true, false, false, false, true, false, true, false, true, false, true, false, false, true, true, false, true, false, true, false, true, false, true, true, true, false, true, false, true, true, false, true, false, false, false, false, false, false, false, true, true, true, false, true, true, true, true, true, false, false, true, true, true, true, false, true, true, false, true, true, true, true, false, false, true, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true, true, true, false, true];let state={},graded=false;
+let only=null;const KEY=[false, false, true, true, true, false, true, true, true, true, false, false, true, true, false, true, true, true, true, false, true, true, false, false, true, false, false, false, true, true, true, false, false, false, true, true, false, false, false, true, false, true, false, false, true, true, false, true, true, false, true, true, true, true, false, false, false, true, false, true, false, true, false, false, true, true, true, true, false, true, true, true, true, false, true, false, false, true, true, true, false, true, false, true, true, false, true, true, false, false, true, false, false, false, true, true, true, true, false, true, true, false, true, false, false, false, true, true, false, false, true, false, true, false, true, false, false, false, true, false, true, false, true, false, true, false, false, true, true, false, true, false, true, false, true, false, true, true, true, false, true, false, true, true, false, true, false, false, false, false, false, false, false, true, true, true, false, true, true, true, true, true, false, false, true, true, true, true, false, true, true, false, true, true, true, true, false, false, true, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true, true, true, false, true];let state={},graded=false;
 function range(){return[+document.getElementById('from').value,+document.getElementById('to').value];}
-function start(){state={};graded=false;document.getElementById('result').innerHTML='';render();}
+function start(){only=null;state={};graded=false;document.getElementById('result').innerHTML='';render();}
 function render(){const[a,b]=range(),g=document.getElementById('grid');g.innerHTML='';
-for(let n=a;n<=b;n++){const d=document.createElement('div');d.className='q';d.id='q'+n;
+for(const n of (only||Array.from({length:b-a+1},(_,i)=>a+i))){const d=document.createElement('div');d.className='q';d.id='q'+n;
 if(graded&&state[n]!==undefined)d.classList.add(state[n]===KEY[n-1]?'correct':'wrong');
 d.innerHTML='<b>'+n+'</b><br>';
 [true,false].forEach(v=>{const btn=document.createElement('button');btn.textContent=v?'صحیح':'غلط';if(state[n]===v)btn.className='sel';
@@ -19,18 +19,16 @@ btn.onclick=()=>{if(graded)return;if(state[n]===v)delete state[n];else state[n]=
 const fb=document.createElement('div');fb.className='fb';
 if(graded)fb.textContent=state[n]===undefined?'نزده — پاسخ درست: '+(KEY[n-1]?'صحیح':'غلط'):(state[n]===KEY[n-1]?'✅ درست':'❌ پاسخ درست: '+(KEY[n-1]?'صحیح':'غلط'));
 d.appendChild(fb);g.appendChild(d);}
-document.getElementById('count').textContent='پاسخ‌داده: '+Object.keys(state).length+' از '+(b-a+1);}
+document.getElementById('count').textContent='پاسخ‌داده: '+Object.keys(state).length+' از '+(only?only.length:b-a+1);}
 function grade(){graded=true;const[a,b]=range();let c=0,w=0,wrong=[],blank=[];
-for(let n=a;n<=b;n++){if(state[n]===undefined)blank.push(n);else if(state[n]===KEY[n-1])c++;else{w++;wrong.push(n);}}
-const total=b-a+1,pct=((c*3-w)/(total*3)*100).toFixed(1);
+for(const n of (only||Array.from({length:b-a+1},(_,i)=>a+i))){if(state[n]===undefined)blank.push(n);else if(state[n]===KEY[n-1])c++;else{w++;wrong.push(n);}}
+const total=only?only.length:b-a+1,pct=((c*3-w)/(total*3)*100).toFixed(1);
 document.getElementById('result').innerHTML='<b>نتیجه‌ی آزمون</b><br>درست: '+c+' | غلط: '+w+' | نزده: '+blank.length+'<br>درصد با نمره‌ی منفی: '+pct+'٪ | نمره از ۲۰: '+(pct/5).toFixed(2)+
 (wrong.length?'<br>سؤال‌های غلط: '+wrong.join('، '):'<br>🎉 هیچ سؤال غلطی نداری!')+
 (blank.length?'<br>سؤال‌های نزده: '+blank.join('، '):'')+
 '<br><button class="main" onclick="retryWrong()">دوباره فقط غلط‌ها و نزده‌ها</button>';
 render();document.getElementById('result').scrollIntoView({behavior:'smooth'});}
-function retryWrong(){const[a,b]=range(),keep=[];for(let n=a;n<=b;n++)if(state[n]===undefined||state[n]!==KEY[n-1])keep.push(n);
-if(!keep.length)return;document.getElementById('from').value=keep[0];document.getElementById('to').value=keep[keep.length-1];
-state={};graded=false;document.getElementById('result').innerHTML='';render();
-keep.forEach(n=>{});alert('بازه روی غلط‌ها و نزده‌ها تنظیم شد؛ سؤال‌های بین آن‌ها را هم می‌توانی نزده بگذاری.');}
+function retryWrong(){const[a,b]=range(),keep=[];for(const n of (only||Array.from({length:b-a+1},(_,i)=>a+i)))if(state[n]===undefined||state[n]!==KEY[n-1])keep.push(n);
+if(!keep.length)return;only=keep;state={};graded=false;document.getElementById('result').innerHTML='';render();window.scrollTo({top:0,behavior:'smooth'});}
 render();
 </script></body></html>
