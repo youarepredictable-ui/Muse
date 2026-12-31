@@ -1,22 +1,36 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پاسخ‌برگ عبارتنامه‌های شیمی دوازدهم</title>
-<style>body{font-family:Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}h1{text-align:center}.bar{position:sticky;top:0;background:#1e293b;padding:14px;border-radius:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;z-index:2}input{width:70px;padding:8px;border-radius:8px;border:0;text-align:center;font-family:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font-family:inherit;background:#334155;color:#fff}button.main{background:#16a34a}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}.q{background:#1e293b;border-radius:12px;padding:12px;text-align:center}.q b{font-size:20px}.q button{margin:4px}.q button.sel{background:#2563eb}textarea{width:100%;height:120px;margin-top:14px;border-radius:12px;padding:10px;font-family:inherit}</style></head><body>
-<h1>پاسخ‌برگ عبارتنامه‌های شیمی دوازدهم</h1>
-<div class="bar"><span>از سؤال</span><input id="from" type="number" value="1" min="1" max="204"><span>تا سؤال</span><input id="to" type="number" value="80" min="1" max="204"><button onclick="render()">نمایش</button><span id="count"></span></div>
-<p style="text-align:center">جواب هر سؤال را انتخاب کن. اگر روی همان گزینه دوباره بزنی، سؤال نزده می‌شود. آخر کار «کپی پاسخ‌ها» را بزن و برای سالار بفرست تا مقایسه کند.</p>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمون عبارتنامه‌های شیمی دوازدهم</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}h1{text-align:center}.bar{position:sticky;top:0;background:#1e293b;padding:14px;border-radius:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;z-index:2}input{width:70px;padding:8px;border-radius:8px;border:0;text-align:center;font-family:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font-family:inherit;background:#334155;color:#fff}button.main{background:#16a34a}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}.q{background:#1e293b;border-radius:12px;padding:12px;text-align:center}.q b{font-size:20px}.q button{margin:4px}.q button.sel{background:#2563eb}.q.correct{outline:2px solid #22c55e}.q.wrong{outline:2px solid #ef4444}.fb{font-size:14px;min-height:20px}#result{max-width:700px;margin:18px auto;background:#1e293b;border-radius:14px;padding:18px;text-align:center;font-size:18px;line-height:2}</style></head><body>
+<h1>آزمون عبارتنامه‌های شیمی دوازدهم</h1>
+<div class="bar"><span>از سؤال</span><input id="from" type="number" value="1" min="1" max="204"><span>تا سؤال</span><input id="to" type="number" value="80" min="1" max="204"><button onclick="start()">شروع آزمون</button><span id="count"></span></div>
+<p style="text-align:center">همه‌ی سؤال‌ها را جواب بده؛ روی گزینه‌ی انتخاب‌شده دوباره بزنی، نزده می‌شود. آخر کار «پایان آزمون و تصحیح» را بزن.</p>
 <div class="grid" id="grid"></div>
-<textarea id="out" readonly placeholder="پاسخ‌ها اینجا ساخته می‌شوند"></textarea>
-<div style="text-align:center;margin-top:10px"><button class="main" onclick="copyAns()">کپی پاسخ‌ها برای سالار</button> <button onclick="clearAll()">پاک‌کردن همه</button></div>
+<div style="text-align:center;margin:18px"><button class="main" onclick="grade()">پایان آزمون و تصحیح</button></div>
+<div id="result"></div>
 <script>
-let state=JSON.parse(localStorage.getItem('chemSheet')||'{}');
-function render(){const a=+document.getElementById('from').value,b=+document.getElementById('to').value,g=document.getElementById('grid');g.innerHTML='';
-for(let n=a;n<=b;n++){const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+n+'</b><br>';
+const KEY=[false, false, true, true, true, false, true, true, true, true, false, false, true, true, false, true, true, true, true, false, true, true, false, false, true, false, false, false, true, true, true, false, false, false, true, true, false, false, false, true, false, true, false, false, true, true, false, true, true, false, true, true, true, true, false, false, false, true, false, true, false, true, false, false, true, true, true, true, false, true, true, true, true, false, true, false, false, true, true, true, false, true, false, true, true, false, true, true, false, false, true, false, false, false, true, true, true, true, false, true, true, false, true, false, false, false, true, true, false, false, true, false, true, false, true, false, false, false, true, false, true, false, true, false, true, false, false, true, true, false, true, false, true, false, true, false, true, true, true, false, true, false, true, true, false, true, false, false, false, false, false, false, false, true, true, true, false, true, true, true, true, true, false, false, true, true, true, true, false, true, true, false, true, true, true, true, false, false, true, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true, true, true, false, true];let state={},graded=false;
+function range(){return[+document.getElementById('from').value,+document.getElementById('to').value];}
+function start(){state={};graded=false;document.getElementById('result').innerHTML='';render();}
+function render(){const[a,b]=range(),g=document.getElementById('grid');g.innerHTML='';
+for(let n=a;n<=b;n++){const d=document.createElement('div');d.className='q';d.id='q'+n;
+if(graded&&state[n]!==undefined)d.classList.add(state[n]===KEY[n-1]?'correct':'wrong');
+d.innerHTML='<b>'+n+'</b><br>';
 [true,false].forEach(v=>{const btn=document.createElement('button');btn.textContent=v?'صحیح':'غلط';if(state[n]===v)btn.className='sel';
-btn.onclick=()=>{if(state[n]===v)delete state[n];else state[n]=v;localStorage.setItem('chemSheet',JSON.stringify(state));render();};d.appendChild(btn);});g.appendChild(d);}
-const done=Object.keys(state).filter(n=>n>=a&&n<=b).length;
-document.getElementById('count').textContent='پاسخ‌داده: '+done+' از '+(b-a+1);
-let lines=[];for(let n=a;n<=b;n++)lines.push(n+': '+(state[n]===undefined?'نزده':state[n]?'صحیح':'غلط'));
-document.getElementById('out').value='پاسخ‌های من (سؤال '+a+' تا '+b+'):\n'+lines.join('\n');}
-function copyAns(){render();const t=document.getElementById('out');t.select();navigator.clipboard.writeText(t.value).then(()=>alert('کپی شد؛ حالا برای سالار بفرستش.'));}
-function clearAll(){if(confirm('همه پاسخ‌ها پاک شود؟')){state={};localStorage.removeItem('chemSheet');render();}}
+btn.onclick=()=>{if(graded)return;if(state[n]===v)delete state[n];else state[n]=v;render();};d.appendChild(btn);});
+const fb=document.createElement('div');fb.className='fb';
+if(graded)fb.textContent=state[n]===undefined?'نزده — پاسخ درست: '+(KEY[n-1]?'صحیح':'غلط'):(state[n]===KEY[n-1]?'✅ درست':'❌ پاسخ درست: '+(KEY[n-1]?'صحیح':'غلط'));
+d.appendChild(fb);g.appendChild(d);}
+document.getElementById('count').textContent='پاسخ‌داده: '+Object.keys(state).length+' از '+(b-a+1);}
+function grade(){graded=true;const[a,b]=range();let c=0,w=0,wrong=[],blank=[];
+for(let n=a;n<=b;n++){if(state[n]===undefined)blank.push(n);else if(state[n]===KEY[n-1])c++;else{w++;wrong.push(n);}}
+const total=b-a+1,pct=((c*3-w)/(total*3)*100).toFixed(1);
+document.getElementById('result').innerHTML='<b>نتیجه‌ی آزمون</b><br>درست: '+c+' | غلط: '+w+' | نزده: '+blank.length+'<br>درصد با نمره‌ی منفی: '+pct+'٪ | نمره از ۲۰: '+(pct/5).toFixed(2)+
+(wrong.length?'<br>سؤال‌های غلط: '+wrong.join('، '):'<br>🎉 هیچ سؤال غلطی نداری!')+
+(blank.length?'<br>سؤال‌های نزده: '+blank.join('، '):'')+
+'<br><button class="main" onclick="retryWrong()">دوباره فقط غلط‌ها و نزده‌ها</button>';
+render();document.getElementById('result').scrollIntoView({behavior:'smooth'});}
+function retryWrong(){const[a,b]=range(),keep=[];for(let n=a;n<=b;n++)if(state[n]===undefined||state[n]!==KEY[n-1])keep.push(n);
+if(!keep.length)return;document.getElementById('from').value=keep[0];document.getElementById('to').value=keep[keep.length-1];
+state={};graded=false;document.getElementById('result').innerHTML='';render();
+keep.forEach(n=>{});alert('بازه روی غلط‌ها و نزده‌ها تنظیم شد؛ سؤال‌های بین آن‌ها را هم می‌توانی نزده بگذاری.');}
 render();
 </script></body></html>
