@@ -1,38 +1,22 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمون عبارتنامه‌های شیمی دوازدهم</title>
-<style>body{font-family:Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px;text-align:center}.card{max-width:560px;margin:40px auto;background:#1e293b;border-radius:18px;padding:28px}button{cursor:pointer;border:0;border-radius:12px;padding:14px 28px;font-family:inherit;font-size:18px;margin:8px;background:#334155;color:#fff}button.sel{background:#2563eb}button.main{background:#16a34a}.fb{font-size:20px;min-height:32px;margin:14px}.prog{height:10px;background:#334155;border-radius:6px;overflow:hidden}.prog div{height:100%;background:#22c55e;transition:.3s}</style></head><body>
-<div class="card"><h1>آزمون عبارتنامه‌های شیمی دوازدهم</h1>
-<div class="prog"><div id="bar"></div></div><p id="meta"></p>
-<h2 id="q"></h2><p>پاسخت را انتخاب کن:</p>
-<button id="bt" onclick="pick(true)">صحیح</button><button id="bf" onclick="pick(false)">غلط</button>
-<div class="fb" id="fb"></div>
-<button class="main" id="act" onclick="act()">ثبت پاسخ</button>
-<p id="score"></p><button onclick="restart()">شروع دوباره</button></div>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پاسخ‌برگ عبارتنامه‌های شیمی دوازدهم</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:20px}h1{text-align:center}.bar{position:sticky;top:0;background:#1e293b;padding:14px;border-radius:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;z-index:2}input{width:70px;padding:8px;border-radius:8px;border:0;text-align:center;font-family:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font-family:inherit;background:#334155;color:#fff}button.main{background:#16a34a}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}.q{background:#1e293b;border-radius:12px;padding:12px;text-align:center}.q b{font-size:20px}.q button{margin:4px}.q button.sel{background:#2563eb}textarea{width:100%;height:120px;margin-top:14px;border-radius:12px;padding:10px;font-family:inherit}</style></head><body>
+<h1>پاسخ‌برگ عبارتنامه‌های شیمی دوازدهم</h1>
+<div class="bar"><span>از سؤال</span><input id="from" type="number" value="1" min="1" max="204"><span>تا سؤال</span><input id="to" type="number" value="80" min="1" max="204"><button onclick="render()">نمایش</button><span id="count"></span></div>
+<p style="text-align:center">جواب هر سؤال را انتخاب کن. اگر روی همان گزینه دوباره بزنی، سؤال نزده می‌شود. آخر کار «کپی پاسخ‌ها» را بزن و برای سالار بفرست تا مقایسه کند.</p>
+<div class="grid" id="grid"></div>
+<textarea id="out" readonly placeholder="پاسخ‌ها اینجا ساخته می‌شوند"></textarea>
+<div style="text-align:center;margin-top:10px"><button class="main" onclick="copyAns()">کپی پاسخ‌ها برای سالار</button> <button onclick="clearAll()">پاک‌کردن همه</button></div>
 <script>
-const KEY=[false, false, true, true, true, false, true, true, true, true, false, false, true, true, false, true, true, true, true, false, true, true, false, false, true, false, false, false, true, true, true, false, false, false, true, true, false, false, false, true, false, true, false, false, true, true, false, true, true, false, true, true, true, true, false, false, false, true, false, true, false, true, false, false, true, true, true, true, false, true, true, true, true, false, true, false, false, true, true, true, false, true, false, true, true, false, true, true, false, false, true, false, false, false, true, true, true, true, false, true, true, false, true, false, false, false, true, true, false, false, true, false, true, false, true, false, false, false, true, false, true, false, true, false, true, false, false, true, true, false, true, false, true, false, true, false, true, true, true, false, true, false, true, true, false, true, false, false, false, false, false, false, false, true, true, true, false, true, true, true, true, true, false, false, true, true, true, true, false, true, true, false, true, true, true, true, false, false, true, false, false, false, false, false, false, true, true, true, true, true, true, true, true, true, true, true, false, false, true, true, true, true, false, true];
-let order=KEY.map((_,i)=>i+1),idx=0,sel=null,checked=false,results={},round=1;
-function cur(){return order[idx];}
-function pick(v){if(checked)return;if(sel===v){sel=null;document.getElementById('bt').classList.remove('sel');document.getElementById('bf').classList.remove('sel');return;}sel=v;document.getElementById('bt').classList.toggle('sel',v);document.getElementById('bf').classList.toggle('sel',!v);}
-function act(){if(!checked){if(sel===null){alert('اول صحیح یا غلط را انتخاب کن');return;}
-checked=true;const n=cur(),ok=sel===KEY[n-1];results[n]=ok;
-document.getElementById('fb').textContent=ok?'✅ آفرین، درست بود!':'❌ غلط بود؛ پاسخ درست: '+(KEY[n-1]?'صحیح':'غلط');
-document.getElementById('act').textContent=idx<order.length-1?'سؤال بعدی':'پایان دور';renderScore();}
-else{idx++;sel=null;checked=false;document.getElementById('fb').textContent='';
-document.getElementById('bt').classList.remove('sel');document.getElementById('bf').classList.remove('sel');
-document.getElementById('act').textContent='ثبت پاسخ';
-if(idx>=order.length)endRound();else render();}}
-function render(){document.getElementById('q').textContent='سؤال '+cur();
-document.getElementById('meta').textContent='دور '+round+' — سؤال '+(idx+1)+' از '+order.length;
-document.getElementById('bar').style.width=(idx/order.length*100)+'%';renderScore();}
-function renderScore(){const vals=Object.values(results),c=vals.filter(Boolean).length,w=vals.length-c;
-document.getElementById('score').textContent='تا اینجا: درست '+c+' | غلط '+w+(vals.length?' | درصد با نمره منفی: '+((c*3-w)/(204*3)*100).toFixed(1)+'٪':'');}
-function endRound(){const wrong=order.filter(n=>!results[n]);
-if(round===1&&wrong.length){order=wrong;idx=0;round=2;results={};
-document.getElementById('fb').textContent='دور دوم: فقط سؤال‌های غلط ('+wrong.length+' سؤال)';
-document.getElementById('act').textContent='ثبت پاسخ';render();}
-else{document.getElementById('q').textContent='🎉 آزمون تمام شد';
-document.getElementById('meta').textContent=wrong.length?('هنوز '+wrong.length+' سؤال غلط داری: '+wrong.join('، ')):'همه سؤال‌ها درست شدند!';
-document.getElementById('bar').style.width='100%';}}
-function restart(){order=KEY.map((_,i)=>i+1);idx=0;sel=null;checked=false;results={};round=1;
-document.getElementById('fb').textContent='';document.getElementById('act').textContent='ثبت پاسخ';render();}
+let state=JSON.parse(localStorage.getItem('chemSheet')||'{}');
+function render(){const a=+document.getElementById('from').value,b=+document.getElementById('to').value,g=document.getElementById('grid');g.innerHTML='';
+for(let n=a;n<=b;n++){const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+n+'</b><br>';
+[true,false].forEach(v=>{const btn=document.createElement('button');btn.textContent=v?'صحیح':'غلط';if(state[n]===v)btn.className='sel';
+btn.onclick=()=>{if(state[n]===v)delete state[n];else state[n]=v;localStorage.setItem('chemSheet',JSON.stringify(state));render();};d.appendChild(btn);});g.appendChild(d);}
+const done=Object.keys(state).filter(n=>n>=a&&n<=b).length;
+document.getElementById('count').textContent='پاسخ‌داده: '+done+' از '+(b-a+1);
+let lines=[];for(let n=a;n<=b;n++)lines.push(n+': '+(state[n]===undefined?'نزده':state[n]?'صحیح':'غلط'));
+document.getElementById('out').value='پاسخ‌های من (سؤال '+a+' تا '+b+'):\n'+lines.join('\n');}
+function copyAns(){render();const t=document.getElementById('out');t.select();navigator.clipboard.writeText(t.value).then(()=>alert('کپی شد؛ حالا برای سالار بفرستش.'));}
+function clearAll(){if(confirm('همه پاسخ‌ها پاک شود؟')){state={};localStorage.removeItem('chemSheet');render();}}
 render();
 </script></body></html>
